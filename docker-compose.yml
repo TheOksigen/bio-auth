@@ -14,10 +14,9 @@ services:
       - SERVICE_URL_APP_3000
       - DATABASE_URL=postgresql://${SERVICE_USER_POSTGRES}:${SERVICE_PASSWORD_64_POSTGRES}@postgres:5432/${POSTGRES_DB:-passkey_auth}
       - BETTER_AUTH_SECRET=${SERVICE_BASE64_64_BETTER_AUTH_SECRET}
-      - BETTER_AUTH_URL=${SERVICE_URL_APP_3000}
     expose:
       - "3000"
-    command: sh -c "bun run db:migrate && bun run start"
+    command: sh -c 'export BETTER_AUTH_URL="$${SERVICE_URL_APP_3000}" && bun run db:migrate && bun run start'
 
   postgres:
     image: postgres:16-alpine
